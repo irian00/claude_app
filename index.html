@@ -3,52 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>時間割アプリ</title>
+  <title>CMA 学習管理</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main class="app">
-    <h1>時間割アプリ</h1>
-    <p class="clock">現在時刻：<strong id="now">--:--:--</strong>　<span id="nowTask"></span></p>
-
-    <div class="chart-wrap">
-      <svg id="chart" viewBox="-110 -110 220 220" role="img" aria-label="1日の時間割の円グラフ"></svg>
-    </div>
-
-    <section class="panel">
-      <h2>時間帯を追加・編集</h2>
-      <form id="form" autocomplete="off">
-        <div class="row">
-          <label>開始<input id="start" type="time" required value="09:00"></label>
-          <label>終了<input id="end" type="time" required value="10:00"></label>
-        </div>
-        <label>行動名<input id="name" type="text" maxlength="30" required placeholder="例：勉強"></label>
-        <label>色<input id="color" type="color" value="#4f8cff"></label>
-        <p class="hint">終了 00:00 は 24:00（1日の終わり）として扱います。</p>
-        <div class="row">
-          <button id="submit" type="submit">追加</button>
-          <button id="cancel" type="button" hidden>編集をやめる</button>
-        </div>
-        <p id="error" class="error" role="alert"></p>
-      </form>
-    </section>
-
-    <section class="panel">
-      <h2>今日の時間割</h2>
-      <ul id="list" class="list"></ul>
-      <p class="count">今日完了した行動：<strong id="done">0</strong> / <strong id="total">0</strong> 件</p>
-      <button id="clear" type="button" class="sub">すべて削除</button>
-    </section>
-
-    <section class="panel">
-      <h2>テンプレート</h2>
-      <div class="row">
-        <input id="tplName" type="text" maxlength="30" placeholder="テンプレート名" aria-label="テンプレート名">
-        <button id="tplSave" type="button">保存</button>
-      </div>
-      <ul id="tplList" class="list"></ul>
-    </section>
-  </main>
+  <header class="top">
+    <h1>CMA 学習管理</h1>
+    <nav id="nav" aria-label="メニュー">
+      <button type="button" data-action="tab" data-tab="dashboard">ホーム</button>
+      <button type="button" data-action="tab" data-tab="record">記録</button>
+      <button type="button" data-action="tab" data-tab="review">復習</button>
+      <button type="button" data-action="tab" data-tab="plan">週計画</button>
+      <button type="button" data-action="tab" data-tab="materials">教材</button>
+      <button type="button" data-action="tab" data-tab="data">データ</button>
+    </nav>
+  </header>
+  <div id="banner" role="alert"></div>
+  <main id="view" class="app" tabindex="-1"></main>
+  <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+  <noscript><p class="app">このアプリの利用には JavaScript を有効にしてください。</p></noscript>
   <script src="./app.js"></script>
 </body>
 </html>
