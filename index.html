@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ポモドーロタイマー</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>ポモドーロタイマー</h1>
+    <p id="mode" class="mode work" aria-live="polite">作業中</p>
+
+    <div class="dial">
+      <canvas id="canvas" width="300" height="300" aria-label="進捗"></canvas>
+      <div id="time" class="time" role="timer">25:00</div>
+    </div>
+
+    <div class="buttons">
+      <button id="start" type="button">開始</button>
+      <button id="pause" type="button" disabled>一時停止</button>
+      <button id="reset" type="button">リセット</button>
+    </div>
+
+    <div class="settings">
+      <label>作業時間（分）
+        <input id="workMin" type="number" min="1" max="60" step="1" value="25">
+      </label>
+      <label>休憩時間（分）
+        <input id="breakMin" type="number" min="1" max="60" step="1" value="5">
+      </label>
+    </div>
+
+    <p class="count">今日完了した作業：<strong id="count">0</strong> 回</p>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
