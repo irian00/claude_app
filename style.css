@@ -1,69 +1,29 @@
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #f4f1ee;
-  color: #333;
-  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-}
-.app {
-  width: 100%;
-  max-width: 420px;
-  padding: 16px;
-  text-align: center;
-}
-h1 { font-size: 1.4rem; margin: 0 0 8px; }
-.mode { font-weight: bold; font-size: 1.1rem; margin: 0 0 12px; }
-.mode.work { color: #d9534f; }
-.mode.break { color: #2e9e6b; }
-.dial {
-  position: relative;
-  width: 100%;
-  max-width: 300px;
-  aspect-ratio: 1;
-  margin: 0 auto 16px;
-}
-.dial canvas { width: 100%; height: 100%; display: block; }
-.time {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(2.5rem, 16vw, 4rem);
-  font-weight: bold;
-  font-variant-numeric: tabular-nums;
-}
-.buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-button {
-  flex: 1 1 0;
-  min-width: 90px;
-  padding: 12px 8px;
-  font-size: 1rem;
-  border: none;
-  border-radius: 8px;
-  background: #d9534f;
-  color: #fff;
-  cursor: pointer;
-}
-button:disabled { opacity: 0.4; cursor: not-allowed; }
-#reset { background: #777; }
-.settings {
-  display: flex;
-  gap: 12px;
-  margin: 20px 0 12px;
-}
-.settings label { flex: 1; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
-.settings input {
-  padding: 8px;
-  font-size: 1rem;
-  text-align: center;
-  border: 1px solid #bbb;
-  border-radius: 6px;
-  width: 100%;
-}
-.count { font-size: 1rem; }
-.count strong { font-size: 1.4rem; }
+body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f2f4f8; color: #222; }
+.app { max-width: 640px; margin: 0 auto; padding: 12px; }
+h1 { font-size: 1.4rem; text-align: center; margin: 8px 0; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.clock { text-align: center; margin: 4px 0 8px; }
+.clock strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.chart-wrap { width: 100%; max-width: 420px; margin: 0 auto; }
+#chart { width: 100%; height: auto; display: block; }
+.panel { background: #fff; border-radius: 10px; padding: 12px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+label { display: block; font-size: .85rem; margin-bottom: 8px; flex: 1; min-width: 0; }
+input[type=text], input[type=time] { display: block; width: 100%; padding: 8px; font-size: 1rem; border: 1px solid #bbb; border-radius: 6px; margin-top: 2px; }
+input[type=color] { display: block; width: 60px; height: 36px; padding: 0; border: 1px solid #bbb; margin-top: 2px; }
+.row { display: flex; gap: 8px; align-items: flex-end; }
+.row input[type=text] { flex: 1; }
+button { padding: 8px 14px; font-size: .95rem; border: 0; border-radius: 6px; background: #3b6fd8; color: #fff; cursor: pointer; }
+button.sub { background: #777; }
+button.danger { background: #c94242; }
+.hint { font-size: .75rem; color: #666; margin: 0 0 8px; }
+.error { color: #c00; font-size: .85rem; min-height: 1.2em; margin: 6px 0 0; }
+.list { list-style: none; padding: 0; margin: 0 0 8px; }
+.list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #eee; }
+.list .sw { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.list .label { flex: 1; min-width: 120px; word-break: break-all; }
+.list .time { font-variant-numeric: tabular-nums; color: #555; font-size: .9rem; }
+.list li.done .label { text-decoration: line-through; color: #888; }
+.list li.empty { color: #888; border: 0; }
+.list button { padding: 4px 10px; font-size: .8rem; }
+.count { margin: 6px 0; }
